@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tratamiento de Asma en Pediatría</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --male-primary: #1565C0;
+  --male-light: #E3F2FD;
+  --male-mid: #90CAF9;
+  --male-dark: #0D47A1;
+  --male-accent: #42A5F5;
+  --female-primary: #C2185B;
+  --female-light: #FCE4EC;
+  --female-mid: #F48FB1;
+  --female-dark: #880E4F;
+  --female-accent: #EC407A;
+  --neutral-bg: #F8FAFC;
+  --white: #FFFFFF;
+  --text-dark: #1A2332;
+  --text-mid: #4A5568;
+  --text-light: #718096;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --paso1: #27AE60;
+  --paso2: #2980B9;
+  --paso3: #F39C12;
+  --paso4: #E67E22;
+  --paso5: #C0392B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--neutral-bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, #1565C0 0%, #0D47A1 60%, #1a237e 100%);
+  color: white;
+  text-align: center;
+  padding: 28px 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -30px;
+  width: 130px; height: 130px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.header-icon { font-size: 2.4rem; margin-bottom: 6px; }
+.app-title {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.app-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-top: 4px;
+  font-weight: 400;
+  font-style: italic;
+}
+.author-info {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  opacity: 0.8;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+/* PATIENT CARD */
+.patient-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+  border-top: 4px solid var(--male-primary);
+  transition: border-color 0.3s;
+}
+.patient-card.female { border-top-color: var(--female-primary); }
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.section-title .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--male-primary);
+  flex-shrink: 0;
+}
+.patient-card.female .dot { background: var(--female-primary); }
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fields-grid .full-row { grid-column: 1 / -1; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.field-input {
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #FAFBFC;
+  outline: none;
+}
+.field-input:focus {
+  border-color: var(--male-primary);
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+  background: white;
+}
+.patient-card.female .field-input:focus {
+  border-color: var(--female-primary);
+  box-shadow: 0 0 0 3px rgba(194,24,91,0.12);
+}
+
+/* SEXO TOGGLE */
+.sexo-toggle {
+  display: flex;
+  gap: 8px;
+}
+.sexo-btn {
+  flex: 1;
+  padding: 9px;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #FAFBFC;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.sexo-btn.male-btn.active {
+  background: var(--male-light);
+  border-color: var(--male-primary);
+  color: var(--male-dark);
+}
+.sexo-btn.female-btn.active {
+  background: var(--female-light);
+  border-color: var(--female-primary);
+  color: var(--female-dark);
+}
+
+/* AGE BADGE */
+.age-range-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.age-badge-blue { background: var(--male-light); color: var(--male-dark); }
+.age-badge-pink { background: var(--female-light); color: var(--female-dark); }
+
+/* STEP SELECTOR */
+.step-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.step-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.step-tab {
+  flex: 1;
+  min-width: 52px;
+  padding: 12px 6px;
+  border: 2.5px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #FAFBFC;
+  font-family: 'Nunito', sans-serif;
+  text-align: center;
+  color: var(--text-mid);
+}
+.step-tab .step-num { font-size: 1.1rem; display: block; }
+.step-tab .step-label { font-size: 0.6rem; letter-spacing: 0.3px; }
+.step-tab .step-freq { font-size: 0.55rem; display: block; opacity: 0.75; margin-top: 3px; font-weight: 600; line-height: 1.3; font-style: italic; }
+.step-tab:hover { transform: translateY(-1px); }
+
+/* MONTELUKAST WARNING */
+.mont-warning {
+  background: #FFF8E1;
+  border: 1px solid #FFD54F;
+  border-left: 4px solid #F9A825;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: #5D4037;
+  line-height: 1.5;
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.mont-warning-icon { flex-shrink: 0; font-size: 0.85rem; }
+
+.step-tab.active-paso1 { background: #E8F8F0; border-color: var(--paso1); color: var(--paso1); }
+.step-tab.active-paso2 { background: #EBF5FB; border-color: var(--paso2); color: var(--paso2); }
+.step-tab.active-paso3 { background: #FEF9E7; border-color: var(--paso3); color: var(--paso3); }
+.step-tab.active-paso4 { background: #FDF2E9; border-color: var(--paso4); color: var(--paso4); }
+.step-tab.active-paso5 { background: #FDEDEC; border-color: var(--paso5); color: var(--paso5); }
+
+/* SEVERITY INDICATOR */
+.severity-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.severity-label { font-size: 0.68rem; font-weight: 700; color: var(--text-light); flex-shrink: 0; }
+.severity-track {
+  flex: 1;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.severity-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s, background 0.4s;
+}
+
+/* RESULTS */
+.results-area {
+  display: none;
+}
+.results-area.visible { display: block; }
+
+.result-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-left: 5px solid var(--paso1);
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #F0F4F8;
+}
+.result-header-icon { font-size: 1.3rem; }
+.result-header-title { font-size: 1rem; font-weight: 800; color: var(--text-dark); }
+.result-header-sub { font-size: 0.72rem; color: var(--text-light); margin-top: 1px; }
+.result-body { padding: 16px 18px; }
+
+/* TREATMENT ROWS */
+.tx-section { margin-bottom: 16px; }
+.tx-section:last-child { margin-bottom: 0; }
+.tx-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tx-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.tag-daily { background: #E3F2FD; color: #1565C0; }
+.tag-rescue { background: #FFF3E0; color: #E65100; }
+.tag-alt { background: #F3E5F5; color: #6A1B9A; }
+.tag-bio { background: #FFEBEE; color: #B71C1C; }
+.tag-note { background: #E8F5E9; color: #1B5E20; }
+
+.drug-row {
+  background: #F8FAFC;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  border: 1px solid #EDF2F7;
+}
+.drug-name { font-size: 0.88rem; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+.drug-dose { font-size: 0.82rem; color: var(--text-mid); line-height: 1.4; }
+.drug-dose strong { color: var(--text-dark); font-weight: 700; }
+.drug-note { font-size: 0.72rem; color: var(--text-light); font-style: italic; margin-top: 3px; }
+
+/* OR divider */
+.or-div {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  padding: 4px 0;
+}
+
+/* ALERT BOX */
+.alert-box {
+  background: #FFF8E1;
+  border: 1px solid #FFE082;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: #6D4C41;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.alert-icon { flex-shrink: 0; font-size: 0.9rem; }
+
+.info-box {
+  background: #E3F2FD;
+  border: 1px solid #90CAF9;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  color: #0D47A1;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* DOSE TABLE */
+.dose-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.78rem;
+}
+.dose-table th {
+  background: #F0F4F8;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 800;
+  color: var(--text-mid);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.dose-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #F0F4F8;
+  color: var(--text-dark);
+}
+.dose-table tr:last-child td { border-bottom: none; }
+.dose-table tr:hover td { background: #FAFBFC; }
+
+/* BIOLOGICS GRID */
+.bio-cards { display: flex; flex-direction: column; gap: 12px; }
+.bio-card {
+  border: 2px solid #FFCDD2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.bio-card-header {
+  background: linear-gradient(90deg, #FFEBEE, #FFF);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bio-card-name { font-size: 0.92rem; font-weight: 800; color: #B71C1C; }
+.bio-card-mechanism { font-size: 0.7rem; color: #C62828; font-weight: 600; }
+.bio-card-age { font-size: 0.72rem; font-weight: 700; background: #FFCDD2; color: #B71C1C; padding: 2px 8px; border-radius: 10px; }
+.bio-card-body { padding: 12px 14px; }
+.bio-row { display: flex; gap: 8px; margin-bottom: 5px; }
+.bio-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-light); min-width: 70px; }
+.bio-value { font-size: 0.78rem; color: var(--text-dark); line-height: 1.4; }
+.bio-value strong { font-weight: 800; color: #B71C1C; }
+.candidate-section {
+  background: #FFF3E0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #6D4C41;
+  line-height: 1.5;
+}
+.candidate-title { font-weight: 800; color: #E65100; margin-bottom: 4px; }
+
+/* PRECEDE WARNING */
+.step-warning {
+  background: #FFF3E0;
+  border-left: 4px solid #FF9800;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  color: #4E342E;
+  line-height: 1.5;
+}
+.step-warning strong { font-weight: 800; color: #E65100; }
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+.empty-text { font-size: 0.88rem; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: #EDF2F7;
+  margin: 14px 0;
+}
+
+/* FOOTER */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.68rem;
+  color: var(--text-light);
+  margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .app-title { font-size: 1.25rem; }
+  .fields-grid { grid-template-columns: 1fr; }
+  .step-tab .step-num { font-size: 0.95rem; }
+}
+
+/* ===== LICENSE MODAL ===== */
+#licenseOverlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0D47A1 0%, #1565C0 50%, #1a237e 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#licenseBox {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 28px 28px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  text-align: center;
+}
+#licenseBox .lic-icon { font-size: 2.8rem; margin-bottom: 10px; }
+#licenseBox .lic-title {
+  font-size: 1.1rem; font-weight: 900; color: #0D47A1;
+  margin-bottom: 4px; letter-spacing: 0.3px;
+}
+#licenseBox .lic-subtitle {
+  font-size: 0.75rem; color: #718096; margin-bottom: 22px; line-height: 1.5;
+}
+#licenseInput {
+  width: 100%;
+  border: 2.5px solid #CBD5E0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: 'Nunito', monospace;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1A2332;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 14px;
+}
+#licenseInput:focus {
+  border-color: #1565C0;
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.15);
+}
+#licenseInput.lic-error { border-color: #E53E3E; box-shadow: 0 0 0 3px rgba(229,62,62,0.15); animation: shake 0.35s; }
+#licenseInput.lic-ok { border-color: #27AE60; box-shadow: 0 0 0 3px rgba(39,174,96,0.15); }
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)}
+}
+#licActivateBtn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(90deg, #1565C0, #0D47A1);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-bottom: 14px;
+}
+#licActivateBtn:hover { opacity: 0.92; transform: translateY(-1px); }
+#licActivateBtn:active { transform: translateY(0); }
+#licMsg {
+  font-size: 0.75rem;
+  min-height: 18px;
+  font-weight: 700;
+  color: #E53E3E;
+}
+#licMsg.ok { color: #27AE60; }
+.lic-footer-note {
+  margin-top: 18px;
+  font-size: 0.65rem;
+  color: #A0AEC0;
+  line-height: 1.5;
+}
+.lic-device-info {
+  background: #EBF8FF;
+  border: 1px solid #90CDF4;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.68rem;
+  color: #2C5282;
+  margin-top: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LICENSE OVERLAY ===== -->
+<div id="licenseOverlay">
+  <div id="licenseBox">
+    <div class="lic-icon">🔐</div>
+    <div class="lic-title">TRATAMIENTO DE ASMA EN PEDIATRÍA</div>
+    <div class="lic-subtitle">Ingresa tu clave de licencia para acceder a la aplicación.<br>Guía MIA 2.0 · Dr. Miguel Ángel Morales Meza</div>
+    <input type="text" id="licenseInput" placeholder="MIA-XXXX-XXXX-XXXX" maxlength="18" oninput="licFormatInput(this)" onkeydown="if(event.key==='Enter')licActivate()">
+    <button id="licActivateBtn" onclick="licActivate()">🔓 ACTIVAR LICENCIA</button>
+    <div id="licMsg"></div>
+    <div id="licDeviceInfo" class="lic-device-info" style="display:none;"></div>
+    <div class="lic-footer-note">Cada clave es válida para un único dispositivo.<br>Una vez activada no puede usarse en otro equipo.</div>
+  </div>
+</div>
+
+<!-- APP CONTENT (hidden until licensed) -->
+<div id="appContent" style="display:none;">
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-icon">🫁</div>
+  <div class="app-title">TRATAMIENTO DE ASMA EN PEDIATRÍA</div>
+  <div class="app-subtitle">Basado en la Guía MIA 2.0</div>
+  <div class="author-info">
+    DR. MIGUEL ÁNGEL MORALES MEZA<br>
+    Médico Pediatra · Instructor RENEO
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PATIENT DATA -->
+  <div class="patient-card" id="patientCard">
+    <div class="section-title">
+      <span class="dot"></span>
+      Datos del Paciente
+    </div>
+    <div class="fields-grid">
+      <div class="field-group full-row">
+        <div class="field-label">Nombre</div>
+        <input type="text" class="field-input" id="patName" placeholder="Nombre completo" oninput="updateHeader()">
+      </div>
+      <div class="field-group">
+        <div class="field-label">Edad</div>
+        <input type="number" class="field-input" id="patAge" placeholder="Años" min="0" max="17" step="0.1" oninput="updateAll()">
+      </div>
+      <div class="field-group">
+        <div class="field-label">Peso (kg)</div>
+        <input type="number" class="field-input" id="patWeight" placeholder="kg" min="1" max="120" step="0.1" oninput="updateAll()">
+      </div>
+      <div class="field-group full-row">
+        <div class="field-label">Sexo</div>
+        <div class="sexo-toggle">
+          <button class="sexo-btn male-btn active" onclick="setSexo('M')" id="btnM">♂ Masculino</button>
+          <button class="sexo-btn female-btn" onclick="setSexo('F')" id="btnF">♀ Femenino</button>
+        </div>
+      </div>
+    </div>
+    <div id="ageRangeBadge" style="margin-top:10px; display:none;"></div>
+  </div>
+
+  <!-- STEP SELECTOR -->
+  <div class="step-card">
+    <div class="section-title">
+      <span class="dot"></span>
+      Selección de Paso de Tratamiento
+    </div>
+    <div class="step-tabs">
+      <button class="step-tab" id="tab1" onclick="setStep(1)">
+        <span class="step-freq">Síntomas &lt;2×/semana</span>
+        <span class="step-num">1</span>
+        <span class="step-label">PASO 1<br>Leve<br>intermitente</span>
+      </button>
+      <button class="step-tab" id="tab2" onclick="setStep(2)">
+        <span class="step-freq">Síntomas 2–5 días/semana</span>
+        <span class="step-num">2</span>
+        <span class="step-label">PASO 2<br>Leve<br>persistente</span>
+      </button>
+      <button class="step-tab" id="tab3" onclick="setStep(3)">
+        <span class="step-freq">Síntomas casi diarios o despertar ≥1×/semana</span>
+        <span class="step-num">3</span>
+        <span class="step-label">PASO 3<br>Moderado</span>
+      </button>
+      <button class="step-tab" id="tab4" onclick="setStep(4)">
+        <span class="step-freq">Síntomas diarios + función pulmonar baja</span>
+        <span class="step-num">4</span>
+        <span class="step-label">PASO 4<br>Grave</span>
+      </button>
+      <button class="step-tab" id="tab5" onclick="setStep(5)">
+        <span class="step-freq">Descontrol c/Paso 4 + asma grave corroborada</span>
+        <span class="step-num">5</span>
+        <span class="step-label">PASO 5<br>Muy grave</span>
+      </button>
+    </div>
+    <div class="severity-bar">
+      <span class="severity-label">Leve</span>
+      <div class="severity-track">
+        <div class="severity-fill" id="severityFill" style="width:0%; background:#27AE60;"></div>
+      </div>
+      <span class="severity-label">Grave</span>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-area" id="resultsArea">
+    <div id="resultsContent"></div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">💊</div>
+    <div class="empty-text">Ingresa los datos del paciente y<br>selecciona un paso de tratamiento</div>
+  </div>
+
+</div>
+
+<div class="app-footer">
+  © 2025 · Dr. Miguel Ángel Morales Meza · Guía MIA 2.0 · Uso exclusivo orientativo clínico
+</div>
+
+<script>
+// ======= LICENSE SYSTEM =======
+// SHA-256 hashes of the 50 valid license keys (keys never stored in plain text)
+const VALID_HASHES = new Set([
+  "176614b46d7c10efc781c4767f8fcc7c5dc6014b77b71dd1e2397ae4c3f053f6",
+  "327d52ca04f41a39266c2db41b4d917c53f115730b66ae2c6a0edfbe8d3bb981",
+  "bcda9c9841b13e0b288429abf871f86ef00821bbb61f8191326604482bb6f654",
+  "a3270841db27c3cc54024123b7db6a35b73e66d59a989ed69d08d0d686af2ac6",
+  "a07604cb8af77be62dc1704efb6a30064fa2fab1e50fc3de32cb762e18b2ef18",
+  "1cd01af2721e507989ccad4c2f15b3b43593cd3b21273f99a49180bfb87f82e7",
+  "1ec9e22bdef2a8460a3d87536a583ff02b34278f8e62cde5d1d553cbb4a59c36",
+  "089ab4bb1001917ce57c36896b7d6d9304df58cb5a6ad0a9561e7fdc4fec4380",
+  "346973a5d78d163d42b34dbd1e469ce63293d30e850444f470c19c190c6ea88e",
+  "bfe9e76afefd65ce7ac95fd20b415f08b6d62dd0a2d1108add81ab18b1f43761",
+  "3d338efb1a6589cca8c73179451ec0e4429ff91b293f3a3a4ed49e61fa351664",
+  "56114c819152de0cb0a3ec1cda8eb6c39470cdd446a0ffe391cbae6fdcf25dfa",
+  "ba7c96fbf334444ad2f8d1b0893f15ae0ec6ee467f2267a9c1f6dfb985828bbb",
+  "ec75c4af842bcbcf43318d9cf841f5ed8f610f24378dfb7ddfe7f0494d86e9e2",
+  "8acc5b02ac27d7110d5ac28709b8ad9882d38a44ee37071263d79f75f352f22f",
+  "8329dcf385eabb942a00d61fa7b88bed85fa3dd227735ae6a2470e0ca17a2827",
+  "283c89219505abbac247780113fa2aed106952e198f6d4413a6f65155bb67d9f",
+  "8bd27c8b7a7a98c7d8625c83a2cf9a580fbfe2442a82f64fbe4962950c85ab1a",
+  "e670eb0cf03283817f00ee9517c043e5e05b963bda9d6e5881b776eb07dc5781",
+  "d4999ebbdbdf4cae3ffb9960d92c4e963e5b82759d6fc2bdf45e2e3c83a77573",
+  "8423bd4562fd8b6c48f18c24581c336b429f263772af8c0ff1f3a7c097a32448",
+  "21e1eaaf67a22f08c8c0fbbba025247b7fa488a2c8cf3c6510353fa946710d68",
+  "1dcc5962cb456d14407d017d6956abc1cbbc9dc7db3e3a6b3531d725c32f839e",
+  "ba9c513febc0bff2901802eac8b6e680b16770ef7774fe1fd4f63d9b9ae427ed",
+  "d4e7d32a4f51342a5963203fbcb0f71d024d4860a2b27b594fa664c37a18a5ea",
+  "0839663c0d5251c44091803311e424eaa3c8233fee28a34977e7986c3f0c4060",
+  "4fe76bfe139a32bed92e8c4893b977901cbaebaba2a4bf3c7ddf4ed2f899cfe7",
+  "135c5646186ce458e1240aa74543dc5a9297ff20d66a6a2322d83feb76a0a1a2",
+  "3a3739561d44617f45de857e10bad7cfa9ac97a7d581e67cd3d7809d460a44c0",
+  "9405a6aa06207dff3987788b023ae62173f7bbee532a613be20b77cd6cb1559e",
+  "b43b942fb93d66c1a2506961ce39401c8d96c04fc3d04172470704c5d71e0657",
+  "827a11c09f29644ab17a390560c0efd1c33e4b80ab0dc1528550275c23a921f6",
+  "6f27dfadc17a64a9d6585db430b65e80143a22e33e934cc215ef7e1e89590fe0",
+  "e3d2260df73cfed53353472e7929a5d4ba52635342865103f540960aef8bb80f",
+  "aa01512153bf05d32bc2bf4844ba43f1656c21e8a905c8a3340d765d634b2c33",
+  "3916094e6e8bac601c0a7424e2c1135ebc68941dc6ab2b513d83c0578209c5ba",
+  "9de1ea0f1290dc34acd02ed518f409b23044d5f6431dfdb6371e683363804912",
+  "c6bb61595202ec8803774d90a666f6ae6d276bb96b5caa9b3638d987bf2a68a1",
+  "c39a798979da4a9198c932df5db8cf0a4e41a1ab43c1fc068ce7fb86502057c2",
+  "95669e4be94a8e02d4c4feaf4f997264986489c268b197973bf6d1c6b9b84f64",
+  "66a3041fccff8832f109d6761c54f8de0480c6e02c19690d18282670a7230ea5",
+  "a902f50b165de8139bfc1a444122127d59e278b9a57e7be79c9e1b0b3c3ecb52",
+  "74f4b57371671d92311bb4fd8d71abbf124f1eaaf109cef3b22755b20e3bf1b1",
+  "10553aea6e374bd84b45362e960f9576a0044433c75469d2c1cf802f6943c391",
+  "993a0542f369d31735bacaab0f48baafa25ec2e451c669d459180c2f393ab67d",
+  "b75cf192a92d5841f1b855a192cc8c8d585526fd4a228345971233117ebaacb5",
+  "dbfcf6fecb76811880d56429b5132a0595a16e8e83cd6e890165e03e493b4949",
+  "1a7294826b86d57c05158ea822e76844c36e43d221f202244cfe98aa937a4e00",
+  "f3a18f0144d328f48b3f3ec204bbfa3cefadd7225cc4a0475c6a9632df522f7f",
+  "45538f7203b7e0b789ca78fb1509f12f4af4c45ddef8ec7960a9c3b0f035bb07"
+]);
+
+// Storage keys
+const LS_KEY_HASH   = 'mia_lic_hash';    // hashed key stored locally
+const LS_KEY_FP     = 'mia_lic_fp';      // device fingerprint stored locally
+const LS_KEY_BOUND  = 'mia_lic_bound';   // key-hash → fingerprint binding (JSON map)
+
+// --- Device fingerprint (browser-based, stable per device/browser) ---
+async function getFingerprint() {
+  const raw = [
+    navigator.userAgent,
+    navigator.language,
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+    navigator.hardwareConcurrency || '',
+    navigator.platform || ''
+  ].join('|');
+  return await sha256(raw);
+}
+
+// --- SHA-256 via WebCrypto ---
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+// --- Format input as MIA-XXXX-XXXX-XXXX ---
+function licFormatInput(el) {
+  let v = el.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  let out = '';
+  if (v.length > 0)  out = v.slice(0,3);
+  if (v.length > 3)  out += '-' + v.slice(3,7);
+  if (v.length > 7)  out += '-' + v.slice(7,11);
+  if (v.length > 11) out += '-' + v.slice(11,15);
+  el.value = out;
+  el.classList.remove('lic-error','lic-ok');
+  document.getElementById('licMsg').textContent = '';
+  document.getElementById('licMsg').className = '';
+}
+
+// --- Activate license ---
+async function licActivate() {
+  const input = document.getElementById('licenseInput');
+  const msgEl = document.getElementById('licMsg');
+  const key = input.value.trim().toUpperCase();
+
+  if (key.length < 18) {
+    licShowError(input, msgEl, 'Ingresa la clave completa (MIA-XXXX-XXXX-XXXX).');
+    return;
+  }
+
+  msgEl.textContent = 'Verificando...';
+  msgEl.className = '';
+
+  const keyHash = await sha256(key);
+  const fp = await getFingerprint();
+
+  // 1. Check key exists in valid set
+  if (!VALID_HASHES.has(keyHash)) {
+    licShowError(input, msgEl, 'Clave inválida. Verifica e intenta de nuevo.');
+    return;
+  }
+
+  // 2. Check binding (key → device)
+  let bindings = {};
+  try { bindings = JSON.parse(localStorage.getItem(LS_KEY_BOUND) || '{}'); } catch(e) { bindings = {}; }
+
+  if (bindings[keyHash] && bindings[keyHash] !== fp) {
+    licShowError(input, msgEl, 'Esta clave ya está activada en otro dispositivo y no puede reutilizarse.');
+    return;
+  }
+
+  // 3. Check if this device already has a DIFFERENT key
+  const storedHash = localStorage.getItem(LS_KEY_HASH);
+  const storedFp   = localStorage.getItem(LS_KEY_FP);
+  if (storedHash && storedFp === fp && storedHash !== keyHash) {
+    licShowError(input, msgEl, 'Este dispositivo ya tiene una licencia diferente activada.');
+    return;
+  }
+
+  // 4. Bind key to this device and save
+  bindings[keyHash] = fp;
+  localStorage.setItem(LS_KEY_BOUND,  JSON.stringify(bindings));
+  localStorage.setItem(LS_KEY_HASH,   keyHash);
+  localStorage.setItem(LS_KEY_FP,     fp);
+
+  // 5. Success
+  input.classList.add('lic-ok');
+  msgEl.textContent = '✅ Licencia activada correctamente.';
+  msgEl.className = 'ok';
+
+  // Show device info briefly
+  const infoEl = document.getElementById('licDeviceInfo');
+  infoEl.style.display = 'block';
+  infoEl.innerHTML = `🖥️ <strong>Dispositivo registrado.</strong><br>Esta clave queda vinculada a este navegador/dispositivo.<br><span style="font-size:0.62rem;opacity:0.7">ID: ${fp.slice(0,16)}...</span>`;
+
+  setTimeout(() => licUnlock(), 1400);
+}
+
+// --- Unlock app ---
+function licUnlock() {
+  document.getElementById('licenseOverlay').style.display = 'none';
+  document.getElementById('appContent').style.display = 'block';
+}
+
+// --- Show error state ---
+function licShowError(input, msgEl, msg) {
+  input.classList.add('lic-error');
+  msgEl.textContent = msg;
+  msgEl.className = '';
+  setTimeout(() => input.classList.remove('lic-error'), 600);
+}
+
+// --- Check on load: if already licensed on this device, unlock immediately ---
+(async function licCheckOnLoad() {
+  const storedHash = localStorage.getItem(LS_KEY_HASH);
+  const storedFp   = localStorage.getItem(LS_KEY_FP);
+  if (!storedHash || !storedFp) return; // no license stored
+
+  const fp = await getFingerprint();
+  if (fp !== storedFp) return; // fingerprint mismatch (different device/browser)
+  if (!VALID_HASHES.has(storedHash)) return; // hash no longer valid
+
+  // All checks pass → auto-unlock
+  licUnlock();
+})();
+
+// ======= MONTELUKAST WARNING =======
+const MONT_WARNING = `<div class="mont-warning"><span class="mont-warning-icon">⚠️</span><span><strong>Precaución con Montelukast (MONT*):</strong> Especialmente indicado en asma con rinitis alérgica. Se debe advertir al paciente y/o cuidadores sobre los posibles efectos adversos neuropsiquiátricos (cambios de conducta, agitación, agresividad, pesadillas, insomnio, depresión, pensamientos suicidas). Evaluar riesgo-beneficio antes de prescribir.</span></div>`;
+
+// ======= STATE =======
+let state = {
+  name: '',
+  age: null,
+  weight: null,
+  sexo: 'M',
+  paso: null
+};
+
+// ======= INIT =======
+function setSexo(s) {
+  state.sexo = s;
+  document.getElementById('btnM').className = 'sexo-btn male-btn' + (s==='M'?' active':'');
+  document.getElementById('btnF').className = 'sexo-btn female-btn' + (s==='F'?' active':'');
+  const card = document.getElementById('patientCard');
+  card.className = 'patient-card' + (s==='F'?' female':'');
+  document.querySelectorAll('.dot').forEach(d => {
+    d.style.background = s==='F' ? 'var(--female-primary)' : 'var(--male-primary)';
+  });
+  renderResults();
+}
+
+function updateHeader() {
+  state.name = document.getElementById('patName').value;
+}
+
+function updateAll() {
+  state.age = parseFloat(document.getElementById('patAge').value) || null;
+  state.weight = parseFloat(document.getElementById('patWeight').value) || null;
+  updateAgeBadge();
+  renderResults();
+}
+
+function updateAgeBadge() {
+  const badge = document.getElementById('ageRangeBadge');
+  if (!state.age && state.age !== 0) { badge.style.display='none'; return; }
+  badge.style.display = 'block';
+  const gr = getAgeGroup();
+  const labels = { 'lt4': '≤ 3 años', '4to11': '4 – 11 años', 'gte12': '≥ 12 años' };
+  const cls = state.sexo==='F' ? 'age-badge-pink' : 'age-badge-blue';
+  badge.innerHTML = `<span class="age-range-badge ${cls}">📊 Grupo etario: <strong>${labels[gr] || '—'}</strong></span>`;
+}
+
+function getAgeGroup() {
+  if (state.age === null) return null;
+  if (state.age <= 3) return 'lt4';
+  if (state.age <= 11) return '4to11';
+  return 'gte12';
+}
+
+function setStep(n) {
+  state.paso = n;
+  document.querySelectorAll('.step-tab').forEach((t,i) => {
+    t.className = 'step-tab' + (i+1===n ? ` active-paso${n}` : '');
+  });
+  const pcts = [20,40,60,80,100];
+  const colors = ['#27AE60','#2980B9','#F39C12','#E67E22','#C0392B'];
+  const fill = document.getElementById('severityFill');
+  fill.style.width = pcts[n-1]+'%';
+  fill.style.background = colors[n-1];
+  renderResults();
+}
+
+// ======= RENDER =======
+function renderResults() {
+  const area = document.getElementById('resultsArea');
+  const empty = document.getElementById('emptyState');
+  const content = document.getElementById('resultsContent');
+
+  if (!state.paso || state.age === null) {
+    area.className = 'results-area';
+    empty.style.display = 'block';
+    return;
+  }
+  area.className = 'results-area visible';
+  empty.style.display = 'none';
+
+  const gr = getAgeGroup();
+  if (!gr) { content.innerHTML = '<div class="alert-box"><span class="alert-icon">⚠️</span>Por favor ingresa una edad válida (0–17 años).</div>'; return; }
+
+  let html = '';
+
+  // Step colors
+  const stepColors = ['#27AE60','#2980B9','#F39C12','#E67E22','#C0392B'];
+  const stepColor = stepColors[state.paso-1];
+  const borderStyle = `border-left-color: ${stepColor}`;
+
+  // Warning: before going up a step
+  if (state.paso > 1) {
+    html += `<div class="step-warning">
+      <strong>⚠️ Antes de subir un paso revisar:</strong> adherencia al tratamiento, técnica de inhalación, exposición a irritantes/alergenos y comorbilidades.
+    </div>`;
+  }
+
+  if (state.paso === 5) {
+    html += renderPaso5(gr, stepColor, borderStyle);
+  } else {
+    html += renderPasos1a4(gr, state.paso, stepColor, borderStyle);
+  }
+
+  content.innerHTML = html;
+}
+
+// ======= CSI DOSE TABLES =======
+function getCsiDose(grupo, nivel) {
+  // nivel: 'baja', 'media', 'alta'
+  // Returns dose description string
+  if (grupo === 'lt4') {
+    const tbl = {
+      'baja': { 'BDP/MOM': '100 mcg/día', 'BUD neb': '500 mcg BUD c/24h', 'FLUT': '50 mcg/día' },
+      'media': null,
+      'alta': null
+    };
+    if (nivel==='baja') {
+      return `<b>BDP/MOM inhalador:</b> 100 mcg/día<br><b>BUD nebulizado:</b> 500 mcg c/24h<br><b>FLUT:</b> 50 mcg/día`;
+    }
+    return `<b>BDP/MOM:</b> Dosis más frecuentes<br><b>BUD neb:</b> Mayor frecuencia`;
+  }
+  if (grupo === '4to11') {
+    if (nivel==='baja') return `<b>BDP, BUD:</b> 50–200 mcg/día<br><b>FLUT, MOM, CICLO:</b> 50–100 mcg/día`;
+    if (nivel==='media') return `<b>BDP, BUD:</b> 200–400 mcg/día<br><b>FLUT, MOM, CICLO:</b> 100–250 mcg/día`;
+    return `<b>BDP, BUD:</b> &gt;400 mcg/día<br><b>FLUT, MOM, CICLO:</b> &gt;250 mcg/día`;
+  }
+  // gte12
+  if (nivel==='baja') return `<b>BDP, BUD:</b> 100–400 mcg/día<br><b>FLUT-prop, MOM, CICLO:</b> 50–250 mcg/día<br><b>FLUT-Fur:</b> 100 mcg/día`;
+  if (nivel==='media') return `<b>BDP, BUD:</b> 400–800 mcg/día<br><b>FLUT-prop, MOM, CICLO:</b> 250–400 mcg/día<br><b>FLUT-Fur:</b> 100 mcg/día`;
+  return `<b>BDP, BUD:</b> &gt;800 mcg/día<br><b>FLUT-prop, MOM, CICLO:</b> &gt;400 mcg/día<br><b>FLUT-Fur:</b> 200 mcg/día`;
+}
+
+// ======= PASO 1–4 =======
+function renderPasos1a4(gr, paso, stepColor, borderStyle) {
+  const paso_colors = ['#27AE60','#2980B9','#F39C12','#E67E22'];
+  const pc = paso_colors[paso-1];
+
+  let html = `<div class="result-card" style="${borderStyle}">
+    <div class="result-header">
+      <span class="result-header-icon">💊</span>
+      <div>
+        <div class="result-header-title" style="color:${pc}">PASO ${paso} — MANEJO PREFERIDO</div>
+        <div class="result-header-sub">Grupo etario: ${gr==='lt4'?'≤ 3 años':gr==='4to11'?'4–11 años':'≥ 12 años'}</div>
+      </div>
+    </div>
+    <div class="result-body">`;
+
+  // ===== ≤ 3 AÑOS =====
+  if (gr === 'lt4') {
+    if (paso === 1) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-note">CLÍNICA</span> Síntomas infrecuentes de sibilancias con virus</div>
+          <div class="drug-row">
+            <div class="drug-name">Tratamiento de cuadro viral agudo</div>
+            <div class="drug-dose"><strong>CSI ciclo corto</strong> en dosis alta por IDM o nebulizado, PRN</div>
+            <div class="drug-note">Usar al inicio del cuadro viral. Casi sin síntomas entre episodios.</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row">
+            <div class="drug-name">SABA</div>
+            <div class="drug-dose">Salbutamol (albuterol) <strong>2–4 puff (100 mcg/puff)</strong> según necesidad<br>
+            <strong>Niños &lt;20 kg:</strong> 2 puff · <strong>&gt;20 kg:</strong> 2–4 puff</div>
+          </div>
+        </div>
+        <div class="alert-box"><span class="alert-icon">ℹ️</span>En niños 1–4 años la evidencia favorece CSI mantenimiento y SABA rescate (no manejo AIR).</div>
+      `;
+    } else if (paso === 2) {
+      html += `
+        <div class="alert-box"><span class="alert-icon">⚠️</span>Síntomas no parecen asma pero sibilancias que necesitan SABA ≥3/año. Dar prueba diagnóstica 3m. O síntomas compatibles con asma; mAPI+/crisis ≥3/año.</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span> Mantenimiento</div>
+          <div class="drug-row">
+            <div class="drug-name">CSI dosis baja // CS nebulizado dosis baja</div>
+            <div class="drug-dose">${getCsiDose('lt4','baja')}</div>
+            <div class="drug-note">Sobre todo en mAPI(+)</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row"><div class="drug-name">SABA</div>
+          <div class="drug-dose">Salbutamol PRN</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">MONT*</div><div class="drug-dose">Montelukast <strong>4 mg/día</strong> (≤5 años)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else if (paso === 3) {
+      html += `
+        <div class="alert-box"><span class="alert-icon">⚠️</span>Diagnóstico de asma, sin buen control con CSI(baja). Doble checar diagnóstico y buena adherencia.</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI dosis baja duplicada</div>
+            <div class="drug-dose">${getCsiDose('lt4','baja')} <strong>→ Duplicar la dosis</strong></div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row"><div class="drug-name">SABA</div><div class="drug-dose">Salbutamol PRN</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI (dosis baja) + MONT*</div>
+          <div class="drug-dose">CSI baja + Montelukast <strong>4 mg/día</strong></div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else { // paso 4
+      html += `
+        <div class="alert-box"><span class="alert-icon">⚠️</span>Asma sin buen control con CSI dosis baja duplicada. Referir a <strong>Especialista</strong>. Doble checar diagnóstico y buena adherencia.</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span> Manejo Especialista</div>
+          <div class="drug-row">
+            <div class="drug-name">CSI dosis más frecuentes</div>
+            <div class="drug-dose">${getCsiDose('lt4','baja')} con mayor frecuencia</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row"><div class="drug-name">SABA</div><div class="drug-dose">Salbutamol PRN</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI dosis baja duplicada + MONT*</div>
+          <div class="drug-dose">CSI baja x2 + Montelukast <strong>4 mg/día</strong></div></div>
+          ${MONT_WARNING}
+        </div>
+        <div class="info-box">📌 La mayoría de los niños preescolares que no se controlan en paso 4 tendrán comorbilidades no atendidas o diagnóstico diferencial.</div>
+      `;
+    }
+
+  // ===== 4–11 AÑOS =====
+  } else if (gr === '4to11') {
+    if (paso === 1) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span></div>
+          <div class="drug-row"><div class="drug-name">Sin tratamiento de mantenimiento</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI(baja) + SABA en inhalador separado</div>
+            <div class="drug-dose">Salbutamol 100 mcg/puff · <strong>2 puff</strong> PRN<br>
+            CSI baja: ${getCsiDose('4to11','baja')}</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">PUNTO BUENA PRÁCTICA (alternativo)</span></div>
+          <div class="drug-row"><div class="drug-name">CSI(baja) + FORM en 1 inhalador</div>
+          <div class="drug-dose">Budesonida/Formoterol · Rescate con mismo inhalador</div></div>
+        </div>
+      `;
+    } else if (paso === 2) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI dosis baja</div>
+            <div class="drug-dose">${getCsiDose('4to11','baja')}</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row"><div class="drug-name">SABA + extra CSI dosis baja</div>
+          <div class="drug-dose">Salbutamol 2 puff + CSI baja PRN</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">Sin tratamiento diario</div>
+          <div class="drug-dose">Rescate: CSI(baja) + FORM en 1 inhalador</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">MONT*</div>
+          <div class="drug-dose">Montelukast <strong>5 mg/día</strong> (6–14 años) · Rescate: SABA + CSI(baja)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else if (paso === 3) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO A</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI(baja) + FORM</div>
+            <div class="drug-dose">CSI baja + Formoterol<br>
+            BUD/Form: <strong>80/4.5 mcg o 160/4.5 mcg</strong> — 1–2 puff c/12h</div>
+          </div>
+          <div class="drug-dose" style="padding:4px 0 0 0; font-size:0.75rem; color:var(--text-light);">Rescate: CSI(baja)+FORM (mismo inhalador)</div>
+        </div>
+        <div class="or-div">— O —</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO B</span></div>
+          <div class="drug-row"><div class="drug-name">CSI(B) + SALM</div>
+          <div class="drug-dose">CSI baja + Salmeterol<br>Rescate: SABA</div></div>
+        </div>
+        <div class="or-div">— O —</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO C</span></div>
+          <div class="drug-row"><div class="drug-name">SABA + CSI(media)</div>
+          <div class="drug-dose">${getCsiDose('4to11','media')}</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI (dosis media)</div>
+          <div class="drug-dose">${getCsiDose('4to11','media')}<br>Rescate: SABA</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">CSI (baja) + MONT*</div>
+          <div class="drug-dose">CSI baja + Montelukast 5 mg/día<br>Rescate: SABA + extra CSI(baja)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else { // paso 4
+      html += `
+        <div class="alert-box"><span class="alert-icon">⚠️</span>Requiere manejo por <strong>Especialista</strong>. Igual que paso 3, además con alteración en la función pulmonar.</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO A</span></div>
+          <div class="drug-row"><div class="drug-name">CSI(med) + FORM [± Tiotrop]</div>
+          <div class="drug-dose">CSI media + Formoterol ± Bromuro de tiotropio<br>
+          BUD/Form: <strong>160/4.5 mcg</strong> — 2 puff c/12h<br>
+          Rescate: CSI(media)+FORM</div></div>
+        </div>
+        <div class="or-div">— O —</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO B</span></div>
+          <div class="drug-row"><div class="drug-name">CSI(M) + SALM [± Tiotrop]</div>
+          <div class="drug-dose">CSI media + Salmeterol ± Tiotropio<br>Rescate: SABA</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI dosis alta</div>
+          <div class="drug-dose">${getCsiDose('4to11','alta')}<br>Rescate: SABA + extra CSI(A)</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">CSI (media) + MONT*</div>
+          <div class="drug-dose">CSI media + Montelukast 5 mg/día<br>Rescate: SABA + extra CSI(med)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    }
+
+  // ===== ≥ 12 AÑOS =====
+  } else {
+    if (paso === 1) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span></div>
+          <div class="drug-row"><div class="drug-name">Sin tratamiento de mantenimiento</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI(baja) + FORM en un inhalador</div>
+            <div class="drug-dose">BUD/Formoterol PRN (estrategia AIR)</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">Sin tratamiento diario</div>
+          <div class="drug-dose">Rescate: CSI(baja) + SABA (inhaladores separados)</div></div>
+        </div>
+      `;
+    } else if (paso === 2) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE PREFERIDO</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI(baja) + FORM en un inhalador</div>
+            <div class="drug-dose">BUD/Formoterol: <strong>80/4.5 o 160/4.5 mcg</strong> — 1 puff PRN<br>
+            ${getCsiDose('gte12','baja')}</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI dosis baja diaria</div>
+          <div class="drug-dose">${getCsiDose('gte12','baja')}<br>Rescate: SABA</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">Sin tratamiento diario</div>
+          <div class="drug-dose">Rescate: SABA + CSI(dosis baja)</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">MONT*</div>
+          <div class="drug-dose">Montelukast <strong>10 mg/día</strong><br>Rescate: SABA + CSI(dosis baja)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else if (paso === 3) {
+      html += `
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">DIARIO</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI(baja) + LABA [SALM o VIL]</div>
+            <div class="drug-dose">CSI baja + Salmeterol o Vilanterol<br>
+            ${getCsiDose('gte12','baja')}</div>
+          </div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-rescue">RESCATE</span></div>
+          <div class="drug-row"><div class="drug-name">CSI + FORM</div>
+          <div class="drug-dose">BUD/Formoterol PRN (estrategia MART)</div></div>
+        </div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI dosis media</div>
+          <div class="drug-dose">${getCsiDose('gte12','media')}<br>Rescate: SABA + extra CSI(media)</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">CSI (baja) + MONT*</div>
+          <div class="drug-dose">CSI baja + Montelukast 10 mg/día<br>Rescate: SABA + extra CSI(baja)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    } else { // paso 4
+      html += `
+        <div class="alert-box"><span class="alert-icon">⚠️</span>Requiere manejo por <strong>Especialista</strong>. Síntomas diarios y despertares por asma, función pulmonar baja.</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO A</span></div>
+          <div class="drug-row">
+            <div class="drug-name">CSI (M) + FORM — Triple terapia</div>
+            <div class="drug-dose">CSI media/alta + Formoterol (+ LAMA opcional)<br>
+            ${getCsiDose('gte12','media')}</div>
+          </div>
+          <div class="drug-dose" style="padding:4px 0 0 4px; font-size:0.75rem; color:var(--text-light);">Rescate: CSI+FORM</div>
+        </div>
+        <div class="or-div">— O —</div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO PREFERIDO B</span></div>
+          <div class="drug-row"><div class="drug-name">Triple terapia con FORM</div>
+          <div class="drug-dose">CSI(M) + LABA [SALM o VIL] + LAMA<br>Rescate: SABA + extra CSI(alta)</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="tx-section">
+          <div class="tx-section-title"><span class="tx-tag tag-alt">ALTERNATIVO</span></div>
+          <div class="drug-row"><div class="drug-name">CSI dosis alta</div>
+          <div class="drug-dose">${getCsiDose('gte12','alta')}<br>Rescate: SABA + extra CSI(alta)</div></div>
+          <div class="or-div">— O —</div>
+          <div class="drug-row"><div class="drug-name">CSI (media) + MONT*</div>
+          <div class="drug-dose">CSI media + Montelukast 10 mg/día<br>Rescate: SABA + extra CSI(med)</div></div>
+          ${MONT_WARNING}
+        </div>
+      `;
+    }
+  }
+
+  html += `</div></div>`;
+
+  // Dose equivalence table
+  html += renderDoseTable(gr, pc);
+
+  return html;
+}
+
+function renderDoseTable(gr, pc) {
+  let rows = '';
+  if (gr === 'lt4') {
+    rows = `
+      <tr><td><b>BDP, MOM</b> inhalador dosis media</td><td>100 mcg/día</td><td colspan="2">—</td></tr>
+      <tr><td><b>BUD</b> nebulizado</td><td>500 mcg c/24h</td><td colspan="2">—</td></tr>
+      <tr><td><b>FLUT</b></td><td>50 mcg/día (≥4 años)</td><td colspan="2">—</td></tr>
+    `;
+    return `<div class="result-card" style="border-left-color:${pc}">
+      <div class="result-header"><span class="result-header-icon">📊</span>
+      <div><div class="result-header-title" style="color:${pc}">Equivalencia de Dosis CSI (≤3 años)</div>
+      <div class="result-header-sub">Evidencia de seguridad a partir de: BDP/MOM 5 años · BUD neb 1 año · FLUT 4 años</div></div></div>
+      <div class="result-body">
+      <table class="dose-table"><thead><tr><th>Fármaco</th><th>Dosis</th><th colspan="2">Nota</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <div class="drug-note" style="margin-top:8px;">⚠️ Inhalador extrafino: se administra la mitad de la dosis.</div>
+      </div></div>`;
+  }
+  if (gr === '4to11') {
+    rows = `
+      <tr><td><b>BDP, BUD</b></td><td>50–200 mcg/día</td><td>200–400 mcg/día</td><td>&gt;400 mcg/día</td></tr>
+      <tr><td><b>FLUT, MOM, CICLO</b></td><td>50–100 mcg/día</td><td>100–250 mcg/día</td><td>&gt;250 mcg/día</td></tr>
+    `;
+  } else {
+    rows = `
+      <tr><td><b>BDP, BUD</b></td><td>100–400 mcg/día</td><td>400–800 mcg/día</td><td>&gt;800 mcg/día</td></tr>
+      <tr><td><b>FLUT-prop, MOM, CICLO</b></td><td>50–250 mcg/día</td><td>250–400 mcg/día</td><td>&gt;400 mcg/día</td></tr>
+      <tr><td><b>FLUT-Fur</b></td><td>xx</td><td>100 mcg/día</td><td>200 mcg/día</td></tr>
+    `;
+  }
+  return `<div class="result-card" style="border-left-color:${pc}">
+    <div class="result-header"><span class="result-header-icon">📊</span>
+    <div><div class="result-header-title" style="color:${pc}">Equivalencia de Dosis CSI</div>
+    <div class="result-header-sub">Dosis diaria equivalente por fármaco</div></div></div>
+    <div class="result-body">
+    <table class="dose-table"><thead><tr><th>Fármaco</th><th>Dosis Baja (B)</th><th>Dosis Media (M)</th><th>Dosis Alta (A)</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="drug-note" style="margin-top:8px;">
+      BDP = Beclometasona · BUD = Budesonida · FLUT-Prop = Propionato de fluticasona · FLUT-Fur = Furoato de fluticasona · MOM = Mometasona · CICLO = Ciclesonida<br>
+      ⚠️ Inhalador extrafino: se administra la mitad de la dosis.
+    </div>
+    </div></div>`;
+}
+
+// ======= PASO 5 =======
+function renderPaso5(gr, stepColor, borderStyle) {
+  const age = state.age;
+  const weight = state.weight;
+  const pc = '#C0392B';
+
+  let html = `<div class="result-card" style="${borderStyle}">
+    <div class="result-header">
+      <span class="result-header-icon">🔴</span>
+      <div>
+        <div class="result-header-title" style="color:${pc}">PASO 5 — ASMA GRAVE</div>
+        <div class="result-header-sub">Requiere manejo por <strong>Especialista en asma grave</strong> · Solo si hay descontrol c/Paso 4 y asma grave corroborada</div>
+      </div>
+    </div>
+    <div class="result-body">`;
+
+  // Paso 5 base treatment first
+  if (gr === 'lt4') {
+    html += `<div class="alert-box"><span class="alert-icon">⚠️</span>En menores de 3 años, no existe definición clara de asma grave. La mayoría tendrán comorbilidades no atendidas o diagnóstico diferencial. Manejo con evidencia D, consultar texto.</div>`;
+  } else {
+    let csiAltaDose = gr==='4to11' ? getCsiDose('4to11','alta') : getCsiDose('gte12','alta');
+    html += `
+      <div class="tx-section">
+        <div class="tx-section-title"><span class="tx-tag tag-daily">MANEJO BASE PASO 5</span></div>
+        <div class="drug-row">
+          <div class="drug-name">CSI (alta) + FORM — O triple terapia con FORM</div>
+          <div class="drug-dose">${csiAltaDose}<br>+ Formoterol + (LABA si no incluido)</div>
+        </div>
+        <div class="drug-dose" style="padding:4px 0 0 4px; font-size:0.75rem; color:var(--text-light);">Rescate: CSI(alta)+FORM (o SABA)</div>
+      </div>
+      <div class="divider"></div>
+    `;
+  }
+
+  html += `
+    <div class="tx-section">
+      <div class="tx-section-title"><span class="tx-tag tag-bio">BIOLÓGICOS</span> Anticuerpos Monoclonales</div>
+      <div class="info-box">📋 Evaluar cuál aspecto del paciente parece tener mayor peso en su asma para seleccionar el biológico adecuado.</div>
+    </div>
+    </div></div>`;
+
+  // ===== BIOLOGICS CARDS =====
+  html += `<div class="result-card" style="${borderStyle}">
+    <div class="result-header"><span class="result-header-icon">💉</span>
+    <div><div class="result-header-title" style="color:${pc}">Anticuerpos Monoclonales — Selección</div>
+    <div class="result-header-sub">Tabla 16 Guía MIA 2.0 · Indicación oficial en México · Edad: ${age} años${weight?' · Peso: '+weight+' kg':''}</div>
+    </div></div>
+    <div class="result-body">
+    <div class="bio-cards">`;
+
+  // ---- OMALIZUMAB ----
+  // Age eligibility: ≥6 years
+  const canOmali = age >= 6;
+  // Dose: 0.016 mg/kg/mes/UI IgE. Empirical: we show the formula
+  let omaliDose = '';
+  if (weight) {
+    omaliDose = `Calculada según IgE total y peso. Consultar tabla de dosificación.<br>Dosis inicial: <strong>cada jeringa = 150 mg</strong> · según IgE y peso.`;
+  } else {
+    omaliDose = `0.016 mg/kg/mes/UI IgE · Dosis inicial 150 mg · Según IgE y peso (consultar tabla)`;
+  }
+
+  html += `<div class="bio-card" style="${canOmali?'':'opacity:0.5'}">
+    <div class="bio-card-header">
+      <div><div class="bio-card-name">Omalizumab</div><div class="bio-card-mechanism">Anti-IgE</div></div>
+      <div style="text-align:right">
+        <span class="bio-card-age">≥ 6 años</span>${!canOmali?'<br><span style="font-size:0.65rem;color:#999">No indicado por edad</span>':''}
+      </div>
+    </div>
+    <div class="bio-card-body">
+      <div class="bio-row"><span class="bio-label">Indicación</span><span class="bio-value">Asma alérgica moderada o grave persistente no controlada con CSI en dosis elevadas</span></div>
+      <div class="bio-row"><span class="bio-label">Dosis</span><span class="bio-value">${omaliDose}</span></div>
+      <div class="bio-row"><span class="bio-label">Intervalo</span><span class="bio-value"><strong>15–30 días</strong> (según tabla IgE/peso)</span></div>
+      <div class="bio-row"><span class="bio-label">Vía</span><span class="bio-value">SC, jeringa prellenada · Autoadministración</span></div>
+      <div class="bio-row"><span class="bio-label">Embarazo/Lact</span><span class="bio-value">Categoría B FDA · No iniciar (riesgo anafilaxia) · IPP: contraindicado en E y L</span></div>
+      <div class="candidate-section">
+        <div class="candidate-title">🎯 Candidato ideal — Alta probabilidad de respuesta:</div>
+        Eosinófilos en sangre ≥260/mL · FeNO ≥20 ppb · Síntomas con exposición a alérgenos · Asma desde la infancia · Sensibilidad a aeroalérgenos (prueba cutánea, IgE específica) · IgE total 30–1300 UI/mL · Crisis asmática últimos 12 meses
+      </div>
+    </div>
+  </div>`;
+
+  // ---- MEPOLIZUMAB ----
+  const canMepoli = age >= 6;
+  let mepoliDose = age <= 11 ? '<strong>40 mg</strong> SC c/1 mes' : '<strong>100 mg</strong> SC c/1 mes';
+  html += `<div class="bio-card" style="${canMepoli?'':'opacity:0.5'}">
+    <div class="bio-card-header">
+      <div><div class="bio-card-name">Mepolizumab</div><div class="bio-card-mechanism">Anti-IL5</div></div>
+      <div style="text-align:right">
+        <span class="bio-card-age">≥ 6 años</span>${!canMepoli?'<br><span style="font-size:0.65rem;color:#999">No indicado por edad</span>':''}
+      </div>
+    </div>
+    <div class="bio-card-body">
+      <div class="bio-row"><span class="bio-label">Indicación</span><span class="bio-value">Asma grave eosinofílica refractaria</span></div>
+      <div class="bio-row"><span class="bio-label">Dosis</span><span class="bio-value">${mepoliDose}<br><small>6–11 años: 40 mg · ≥12 años: 100 mg</small></span></div>
+      <div class="bio-row"><span class="bio-label">Intervalo</span><span class="bio-value"><strong>1 mes</strong></span></div>
+      <div class="bio-row"><span class="bio-label">Vía</span><span class="bio-value">SC, jeringa prellenada · Autoadministración</span></div>
+      <div class="bio-row"><span class="bio-label">E y L</span><span class="bio-value">No se usa en embarazo ni lactancia</span></div>
+      <div class="candidate-section">
+        <div class="candidate-title">🎯 Candidato ideal:</div>
+        Mayor recuento de eosinófilos en sangre (fuertemente predictivo) · Eosinófilos ≥150/mcL o ≥300/mcL · Número de crisis último año +++ · Asma en edad adulta ++ · Poliposis nasal · FEV₁ &lt;65% · Uso de corticosteroides orales de mantenimiento · Rinitis crónica con pólipos · EGPA o HES (solo mepolizumab)
+      </div>
+    </div>
+  </div>`;
+
+  // ---- BENRALIZUMAB ----
+  const canBenra = age >= 18; // only ≥18 in Mexico indication
+  html += `<div class="bio-card" style="${canBenra?'':'opacity:0.5'}">
+    <div class="bio-card-header">
+      <div><div class="bio-card-name">Benralizumab</div><div class="bio-card-mechanism">Anti-IL5Rα</div></div>
+      <div style="text-align:right">
+        <span class="bio-card-age">≥ 18 años</span>${!canBenra?'<br><span style="font-size:0.65rem;color:#999">No indicado para esta edad</span>':''}
+      </div>
+    </div>
+    <div class="bio-card-body">
+      <div class="bio-row"><span class="bio-label">Indicación</span><span class="bio-value">Asma grave eosinofílica no controlada con CSI(alta)+LABA</span></div>
+      <div class="bio-row"><span class="bio-label">Dosis</span><span class="bio-value"><strong>30 mg</strong> SC</span></div>
+      <div class="bio-row"><span class="bio-label">Intervalo</span><span class="bio-value">c/4 semanas (primeras 3 dosis) → c/8 semanas (dosis 4+)</span></div>
+      <div class="bio-row"><span class="bio-label">Vía</span><span class="bio-value">SC, jeringa prellenada · Administrar y vigilar por profesional de la salud</span></div>
+      <div class="bio-row"><span class="bio-label">E y L</span><span class="bio-value">Evaluar riesgo-beneficio · Preferible evitarse en embarazo · No usar en lactancia</span></div>
+      <div class="candidate-section">
+        <div class="candidate-title">🎯 Candidato ideal:</div>
+        Eosinófilos en sangre ≥150/mcL · Mayor recuento de eosinófilos (fuertemente predictivo) · Número de crisis último año +++
+      </div>
+    </div>
+  </div>`;
+
+  // ---- DUPILUMAB ----
+  const canDupil = age >= 6;
+  html += `<div class="bio-card" style="${canDupil?'':'opacity:0.5'}">
+    <div class="bio-card-header">
+      <div><div class="bio-card-name">Dupilumab</div><div class="bio-card-mechanism">Anti-IL4Rα</div></div>
+      <div style="text-align:right">
+        <span class="bio-card-age">≥ 6 años</span>${!canDupil?'<br><span style="font-size:0.65rem;color:#999">No indicado por edad</span>':''}
+      </div>
+    </div>
+    <div class="bio-card-body">
+      <div class="bio-row"><span class="bio-label">Indicación</span><span class="bio-value">Asma moderada a grave con fenotipo T2 o asma dependiente de corticosteroides orales</span></div>
+      <div class="bio-row"><span class="bio-label">Dosis</span>
+      <span class="bio-value">
+        ${age<18?'<strong>400 mg</strong> (1ª dosis) → 200 mg (subsecuentes)':'<strong>400 mg</strong> (1ª dosis) → <strong>200 mg</strong> (subsecuentes)'}
+        <br><small>Adultos con dermatitis atópica o poliposis: 600 mg inicial → 300 mg</small>
+      </span></div>
+      <div class="bio-row"><span class="bio-label">Intervalo</span><span class="bio-value"><strong>15 días</strong></span></div>
+      <div class="bio-row"><span class="bio-label">Vía</span><span class="bio-value">SC, jeringa prellenada · Autoadministración</span></div>
+      <div class="bio-row"><span class="bio-label">E y L</span><span class="bio-value">Embarazo: evaluar riesgo-beneficio · No debe emplearse · No debe administrarse en lactancia</span></div>
+      <div class="candidate-section">
+        <div class="candidate-title">🎯 Candidato ideal:</div>
+        Eosinófilos en sangre ≥150/mcL y ≤1500/mcL · FeNO ≥25 ppb · CS orales de mantenimiento · Rinitis crónica con pólipos · Dermatitis atópica · Crisis asmática últimos 12 meses
+      </div>
+    </div>
+  </div>`;
+
+  // ---- TEZEPELUMAB ----
+  const canTezepe = age >= 12;
+  html += `<div class="bio-card" style="${canTezepe?'':'opacity:0.5'}">
+    <div class="bio-card-header">
+      <div><div class="bio-card-name">Tezepelumab</div><div class="bio-card-mechanism">Anti-TSLP</div></div>
+      <div style="text-align:right">
+        <span class="bio-card-age">≥ 12 años</span>${!canTezepe?'<br><span style="font-size:0.65rem;color:#999">No indicado por edad</span>':''}
+      </div>
+    </div>
+    <div class="bio-card-body">
+      <div class="bio-row"><span class="bio-label">Indicación</span><span class="bio-value">Asma grave no adecuadamente controlada con CSI(alta) y segundo controlador</span></div>
+      <div class="bio-row"><span class="bio-label">Dosis</span><span class="bio-value"><strong>210 mg</strong> SC</span></div>
+      <div class="bio-row"><span class="bio-label">Intervalo</span><span class="bio-value"><strong>4 semanas</strong></span></div>
+      <div class="bio-row"><span class="bio-label">Vía</span><span class="bio-value">SC, jeringa prellenada · Autoadministración</span></div>
+      <div class="bio-row"><span class="bio-label">E y L</span><span class="bio-value">Evaluar riesgo-beneficio · Precaución, evitar primeros días post-parto</span></div>
+      <div class="candidate-section">
+        <div class="candidate-title">🎯 Candidato ideal:</div>
+        Crisis asmáticas últimos 12 meses · Eosinófilos más elevados en sangre +++ · FeNO más elevado +++ · (Rinitis crónica con poliposis nasal con o sin EREA)
+      </div>
+    </div>
+  </div>`;
+
+  html += `</div></div></div>`;
+
+  // Comparison table
+  html += `<div class="result-card" style="${borderStyle}">
+    <div class="result-header"><span class="result-header-icon">📋</span>
+    <div><div class="result-header-title" style="color:${pc}">Resumen Comparativo — Biológicos</div>
+    <div class="result-header-sub">Indicación en México según Información Para Prescribir</div></div></div>
+    <div class="result-body" style="overflow-x:auto">
+    <table class="dose-table">
+      <thead><tr>
+        <th>Biológico</th><th>Mecanismo</th><th>Edad</th><th>Dosis</th><th>Intervalo</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>Omalizumab</b></td><td>Anti-IgE</td><td>≥6a</td><td>Según IgE/peso (150mg basal)</td><td>15–30 días</td></tr>
+        <tr><td><b>Mepolizumab</b></td><td>Anti-IL5</td><td>≥6a</td><td>6–11a: 40mg · ≥12a: 100mg</td><td>1 mes</td></tr>
+        <tr><td><b>Benralizumab</b></td><td>Anti-IL5R</td><td>≥18a</td><td>30mg</td><td>c/4sem(x3)→c/8sem</td></tr>
+        <tr><td><b>Dupilumab</b></td><td>Anti-IL4Rα</td><td>≥6a</td><td>400mg(1ª)→200mg</td><td>15 días</td></tr>
+        <tr><td><b>Tezepelumab</b></td><td>Anti-TSLP</td><td>≥12a</td><td>210mg</td><td>4 semanas</td></tr>
+      </tbody>
+    </table>
+    <div class="drug-note" style="margin-top:8px;">Todos por vía SC en jeringa prellenada. Todos también eficaces en rinitis crónica con poliposis nasal.</div>
+    </div></div>`;
+
+  return html;
+}
+</script>
+</div><!-- end appContent -->
+</body>
+</html>
